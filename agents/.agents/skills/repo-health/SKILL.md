@@ -42,10 +42,11 @@ It prints:
 
 Each file's score runs from 1 (hard to work on) to 10 (easy) and comes
 only from the code smells tree-sitter finds in it: Complex Method, Deep
-Nested Complexity, Bumpy Road, Complex Conditional, Large Method, Excess
-Function Arguments, Large File, Overall Code Complexity, Code Duplication,
-Low Cohesion, Primitive Obsession, Mocked Own Module and Large Assertion
-Block. Lines only decide how much a file counts in the averages. Grades:
+Nested Complexity, Several Nested Blocks, Complex Conditional, Large
+Method, Excess Function Arguments, Large File, Overall Code Complexity,
+Code Duplication, Low Cohesion, Primitive Obsession, Mocked Own Module
+and Large Assertion Block. Lines only decide how much a file counts in
+the averages. Grades:
 healthy is A (9 and up); needs care is B (7 and up), C (5.5 and up) or D
 (4 and up); hard to change is F (below 4). The score is not yet calibrated
 against other tools.
