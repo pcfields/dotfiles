@@ -121,7 +121,9 @@ fix per file.
    Targets go worst first. Each `path` must be exactly as the tool printed
    it, or that target is left off the page (`repo-report` says how many).
    The verdict replaces the one the tool writes; each target's fix shows
-   on that file's card.
+   on that file's card, and its issues under "Why". Size a file by the
+   tool's code lines (blank lines and comments left out), never by
+   counting the file yourself, so "Why" agrees with the card.
 2. From the repo root, run `code-health repo-report`. It writes
    `.code-health/repo/report.html`, with the data inlined.
 3. Give the user the path. Where the Artifact tool is available, also publish
