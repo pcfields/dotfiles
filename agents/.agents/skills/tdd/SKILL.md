@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Write tests first, red-green-refactor, TDD this, fix this bug with a test, add a feature test-first. Drives new logic or a bug fix with Canon TDD — build a test list, take tests one at a time, make each pass for real, refactor only while green. Use before writing implementation code for non-trivial changes or bug fixes, when the project has a test suite.
+description: Write tests first, red-green-refactor, TDD this, fix this bug with a test, add a feature test-first. Drives new logic or a bug fix with Canon TDD — build a test list, take tests one at a time, make each pass for real, refactor only while green. Use before writing implementation code for non-trivial changes or bug fixes, when the project has a test suite, including when the request doesn't mention tests.
 ---
 
 # Canon TDD
@@ -41,6 +41,10 @@ invocation, assertion. Don't write the next test yet, and don't convert
 the whole list to tests before making any of them pass — that creates
 rework and delays feedback.
 
+Name the test after its list item, so the names read as the spec. Keep its
+inputs in the test, not hidden in shared helpers, and give it its own
+state so it passes alone and in any order.
+
 Picking order matters: prefer the case that teaches the most about the
 design, or the simplest degenerate case, over the hardest one. This is a
 skill that improves with practice, not a fixed formula.
@@ -59,8 +63,10 @@ next item.
 "Make it run, then make it right." Faking the body — hardcoding a return
 value to get to green fast — is fine as a first step; the next test's job
 is to force a more general solution (triangulation). Never fake it by
-deleting or weakening the assertion, or by copying the computed output
-into the expected value — both destroy what the test is for.
+deleting or weakening the assertion, by skipping or disabling a test
+(`.skip`, `xit`, `@Ignore`, commenting it out, excluding it from the run),
+or by copying the computed output into the expected value — all destroy
+what the test is for.
 
 Predict again before running: which tests pass. A surprise here means the
 code doesn't do what you think; investigate rather than adjust until green.
@@ -80,7 +86,9 @@ the cycle and offer the `refactor` skill.
 
 ## 5. Verify and repeat
 
-Run the targeted test, then the relevant suite. Go back to step 2 until the
+Run the targeted test, then the relevant suite. Check that the output names
+the new test and that the count run isn't zero: a filter that matches
+nothing exits green. Go back to step 2 until the
 list is empty. Before calling the work done, also run the typecheck, lint
 and build. Never claim "should pass": run it, read the output, quote it.
 
@@ -175,3 +183,7 @@ Documentation, pure configuration with no branching logic, generated
 code, throwaway prototypes explicitly marked as such, and mechanical
 renames verified by build/typecheck alone. State the exception explicitly
 rather than silently skipping the loop.
+
+Not exceptions: "too simple to test", "I ran it manually", "I'll add tests
+after", and "the code around it has no tests". In untested code, start
+with a test at this change's seam.
