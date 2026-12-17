@@ -136,11 +136,18 @@ exactly those: line comments on their file and line, and the opening and
 small-thoughts comments as general PR comments. Afterwards, list what was
 posted and where.
 
+Only **Needs a change** comments block the merge. Where the host makes
+unresolved threads block merging (for example an Azure DevOps "comment
+requirements" policy), post every other comment, opening, positive and
+small-thoughts included, as an already-closed thread (Azure DevOps: thread
+`status` `closed`), and tell the user you did. Post **Needs a change** as
+active threads.
+
 If the user says they'll post them, give each comment as a separate block
 they can copy.
 
-Never approve, reject or vote on the PR, resolve threads, or push to the
-author's branch.
+Never approve, reject or vote on the PR, resolve other people's threads, or
+push to the author's branch. The user votes themselves.
 
 The review names a client's files and code: it belongs in that client's own
 PR. Don't write it into files anywhere else.
