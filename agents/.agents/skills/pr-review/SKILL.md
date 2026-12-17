@@ -54,8 +54,8 @@ time, so the team learns what they mean:
 | Label | For | Raised |
 |---|---|---|
 | **Needs a change** | Bugs, data loss, security, broken behavior: must be sorted before merging | All of them |
-| **Worth a look** | Design and code-health suggestions with real value, not blocking | Up to 3, the most valuable |
-| **Small thoughts** | Tiny, optional things | Batched into one comment, up to 5 bullets |
+| **Worth a look (not blocking)** | Design and code-health suggestions with real value | Up to 3, the most valuable |
+| **Small thoughts (optional)** | Tiny, optional things | Batched into one comment, up to 5 bullets |
 
 Plus one positive comment: specific and genuine, about something done well
 in this PR.
@@ -82,9 +82,9 @@ than give orders, and name a refactoring in plain words too. Never write
 **Worth a look:** a suggestion, usually a question, and one sentence on why
 it helps.
 
-> **Worth a look:** could we pull the discount rules into their own
-> function? `CalculateTotal` would read more simply, and the rules could get
-> their own tests.
+> **Worth a look (not blocking):** could we pull the discount rules into
+> their own function? `CalculateTotal` would read more simply, and the rules
+> could get their own tests.
 
 **Small thoughts:** one general comment for the whole PR, not attached to a
 line.
@@ -97,12 +97,9 @@ line.
 
 > Nice, the guard clauses here make this much easier to follow.
 
-**Opening comment:** a general comment with thanks and a key to the labels.
-Include the key unless the user or an overlay says the team knows them:
-
-> Thanks for this! A quick key to my comments: **Needs a change** = please
-> sort before merging. **Worth a look** = a suggestion, fine to resolve
-> without changing anything. **Small thoughts** = entirely optional.
+No opening comment and no key to the labels: each label says what it means,
+and a general comment that needs no action still shows as an unresolved
+thread.
 
 **Detail level.** Light by default: one or two sentences per comment. When
 the user asks for detail on a comment (or on all of them), add why it
@@ -117,9 +114,9 @@ Show, in this order:
 1. **What this PR does:** two or three sentences.
 2. **Code health:** one line, for example "2 files better, 1 worse:
    `PaymentGateway.cs` gained Complex Method", or why it wasn't checked.
-3. **Draft review:** every comment numbered in posting order, starting with
-   the opening comment. For each: its number, its file and line (or
-   "general"), then the exact text that would be posted, as a quote.
+3. **Draft review:** every comment numbered in posting order. For each: its
+   number, its file and line (or "general"), then the exact text that would
+   be posted, as a quote.
 4. **Not raised:** short bullets, for the user only.
 5. One line on what the user can say next:
    `expand 2` · `simpler 3` · `all detailed` · `drop 4` · `raise <point>` ·
@@ -132,13 +129,12 @@ options.
 ## 6. Post only what the user picks
 
 Nothing is posted until the user says which comments to post. Then post
-exactly those: line comments on their file and line, and the opening and
-small-thoughts comments as general PR comments. Afterwards, list what was
-posted and where.
+exactly those: line comments on their file and line, and the small-thoughts
+comment as a general PR comment. Afterwards, list what was posted and where.
 
 Only **Needs a change** comments block the merge. Where the host makes
 unresolved threads block merging (for example an Azure DevOps "comment
-requirements" policy), post every other comment, opening, positive and
+requirements" policy), post every other comment, positive and
 small-thoughts included, as an already-closed thread (Azure DevOps: thread
 `status` `closed`), and tell the user you did. Post **Needs a change** as
 active threads.
