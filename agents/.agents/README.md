@@ -18,6 +18,7 @@ dotfiles repo, so copy the parts you want and make them yours.
 | `skills/refactor` | Tidies or uplifts code in small tested steps | `tdd`; `code-health` for an uplift |
 | `skills/repo-health` | Ranks hotspots by change frequency and code health | `code-health` |
 | `AGENTS.md` | Global instructions loaded into every session | — |
+| `references/react.md` | React and TypeScript code style, read on demand from `AGENTS.md` | — |
 | `checks/run-project-check.sh` | Runs a repo's `check` command when the agent stops | bash |
 | `../../claude/.claude/hooks/` | Claude Code hooks: block secret files and destructive commands, run checks on stop | bash, jq |
 
