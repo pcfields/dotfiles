@@ -26,6 +26,10 @@ work only.
 3. Note anything reviewers would otherwise trip over: unrelated or mechanical
    commits (formatter churn, import sorting), merges from the base, renamed
    files.
+4. If `code-health --help` lists `change-report`, run
+   `code-health change-report --base <base>`. Its first line sums up how the
+   branch changed the health of the files it touched; it also prints the
+   path of an image of the same.
 
 ## Title
 
@@ -51,6 +55,15 @@ Add one of these short sections only when a reviewer would otherwise miss it:
 - **Other changes in this PR**: unrelated commits, formatter churn, merges
   from the base.
 
+When the change report shows a file got better or worse, end the Summary with
+one line, for example:
+
+> **Code health:** 2 files better, 1 worse: `PaymentGateway.cs` gained
+> Complex Method.
+
+If a file got worse on purpose, give the reason under **Key decisions**. When
+nothing changed, leave the line out.
+
 No Testing section listing test cases or checks that passed: the tests are in
 the diff and CI shows the checks. Mention testing only when it tells a reviewer
 something they can't see, such as how to try it by hand.
@@ -64,4 +77,7 @@ Show the title and the description as two separate fenced blocks (a plain one
 for the title, a `markdown` one for the description) so each can be copied
 as-is.
 
-Don't push or create the PR; the user copies the draft.
+When the description has a code-health line, give the change report's image
+path after the two blocks, for the user to attach to the PR.
+
+Don't push or create the PR; the user copies the draft and attaches the image.
