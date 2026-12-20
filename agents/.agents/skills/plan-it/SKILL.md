@@ -140,8 +140,10 @@ Keep it in the conversation by default. Save it as a file when the work will
 span sessions or the user asks: where the repo already keeps plans, otherwise
 ask where.
 
-Then start the first step of the plan with the `tdd` skill. When something learned along the way
-changes the plan, say so and update it; don't drift from it silently.
+Then start the first step of the plan with the `tdd` skill when it applies (or
+directly under `tdd`'s exceptions, such as pure config or docs). When something
+learned along the way changes the plan, say so and update it; don't drift from
+it silently.
 
 The questioning in step 3 follows Matt Pocock's `grilling` skill
 (github.com/mattpocock/skills); the assumptions list and step sizing follow

@@ -18,9 +18,9 @@ Agree the seam with the user (or take it from the plan the `plan-it` skill
 produced) before writing any test. You can't test everything; agreeing seams up front puts testing
 effort on the behaviors that matter instead of every internal detail.
 
-Agree at the same time how often to stop for review: after every passing
-test (the default), after each red-green-refactor cycle, or only when the
-list is empty.
+Agree at the same time how often to stop for review: after each behavior slice
+or red-green-refactor cycle (the default), after every passing test, or only
+when the list is empty.
 
 ## 1. Test list
 

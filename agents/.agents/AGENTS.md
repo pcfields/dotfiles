@@ -14,9 +14,10 @@ hooks) belongs there, not here.
 - Ask, don't assume, when requirements admit more than one reasonable
   interpretation, a file about to be touched has an unexpected structure, the
   detected test/lint/build command doesn't match expectations, or scope is
-  expanding beyond what was named. After a verification loop fails once, ask
-  before retrying differently. Don't ask when the answer is already in the
-  plan or the choice is trivial.
+  expanding beyond what was named. If a verification loop fails once and the
+  cause isn't clear, ask before changing approach (always stop after two failed
+  loops). Don't ask when the answer is already in the plan or the choice is
+  trivial.
 
 ## Core philosophy
 
@@ -101,8 +102,9 @@ applied through it.
 
 ## Commits
 
-- Conventional commits, one logical change each. Use the `commit` skill when
-  preparing commits.
+- Conventional commits, one logical change each. Prefer small, working
+  increments: offer to commit after each verified step before moving to the
+  next. Use the `commit` skill when preparing commits.
 
 ## Skills
 
