@@ -6,6 +6,7 @@ source "$ROOT_DIR/lib/common.sh"
 
 STOW_PACKAGES=(
   agents
+  antigravity
   claude
   fish
   git
@@ -19,6 +20,10 @@ STOW_PACKAGES=(
 
 require_command stow
 log "Stowing dotfiles from $ROOT_DIR"
+
+# Keep ~/.gemini/config a real directory so stow links hooks.json and hooks/
+# individually instead of folding the folder (Antigravity may write other files there).
+mkdir -p "$HOME/.gemini/config"
 
 for pkg in "${STOW_PACKAGES[@]}"; do
   pkg_dir="$ROOT_DIR/$pkg"

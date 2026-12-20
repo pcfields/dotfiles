@@ -1,0 +1,18 @@
+{
+  "code-health": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "bash ./hooks/code-health-turn-start.sh",
+        "timeout": 30
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bash ./hooks/code-health-on-stop.sh",
+        "timeout": 60
+      }
+    ]
+  }
+}

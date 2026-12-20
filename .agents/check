@@ -7,6 +7,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 checks=(
   claude/.claude/hooks/test-hooks.sh
+  antigravity/.gemini/config/hooks/test-hooks.sh
   agents/.agents/checks/test-checks.sh
   agents/.agents/skills/pr-draft/scripts/test-branch-state.sh
   agents/.agents/skills/commit/scripts/test-commit-state.sh

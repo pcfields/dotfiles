@@ -100,6 +100,14 @@ $Links = @(
     @{
         Source = Join-Path $DotfilesRoot "claude\.claude\hooks"
         Target = Join-Path $realUserProfile ".claude\hooks"
+    },
+    @{
+        Source = Join-Path $DotfilesRoot "antigravity\.gemini\config\hooks.json"
+        Target = Join-Path $realUserProfile ".gemini\config\hooks.json"
+    },
+    @{
+        Source = Join-Path $DotfilesRoot "antigravity\.gemini\config\hooks"
+        Target = Join-Path $realUserProfile ".gemini\config\hooks"
     }
 )
 
