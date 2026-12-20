@@ -14,12 +14,16 @@ load_state() {
 }
 
 save_state() {
-  printf '%s\n' "${STEPS[@]}" > "$STATE_FILE"
+  if [[ ${#COMPLETED[@]} -eq 0 ]]; then
+    : > "$STATE_FILE"
+  else
+    printf '%s\n' "${COMPLETED[@]}" > "$STATE_FILE"
+  fi
 }
 
 is_completed() {
   local step="$1"
-  [[ " ${COMPLETED[*]} " =~ " $step " ]]
+  [[ " ${COMPLETED[*]:-} " == *" $step "* ]]
 }
 
 mark_completed() {
@@ -74,17 +78,19 @@ Usage:
   ./install.sh reset          Clear state and start fresh
 
 Steps:
-  apt         System packages and apt repositories
-  stow        Symlink configs into $HOME
-  fish        Install Fish shell
-  fonts       Install user fonts
-  ohmyposh   Install Oh My Posh prompt engine
-  rustup     Install Rustup toolchain
-  nix        Install Nix and run Home Manager (requires shell restart)
-  flatpak    Install Flatpak apps
+  apt           System packages and apt repositories
+  stow          Symlink configs into $HOME
+  agent-links   Link shared agent skills/instructions into Claude and Codex
+  fish          Install Fish shell
+  fonts         Install user fonts
+  ohmyposh      Install Oh My Posh prompt engine
+  rustup        Install Rustup toolchain
+  nix           Install Nix and run Home Manager (requires shell restart)
+  flatpak       Install Flatpak apps
   mise-runtimes Install language runtimes via mise
-  opencode   Install OpenCode binary
-  zsa-wally  Set up ZSA keyboard flashing (udev rules, plugdev group)
+  opencode      Install OpenCode binary
+  code-health   Install pinned code-health binary from private release
+  zsa-wally     Set up ZSA keyboard flashing (udev rules, plugdev group)
 EOF_USAGE
 }
 

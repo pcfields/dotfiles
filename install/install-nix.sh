@@ -12,7 +12,7 @@ require_command curl
 if ! command -v nix >/dev/null 2>&1; then
   log "Installing Nix (single-user mode -- no daemon)"
   log "Single-user mode is sufficient for desktop use with Home Manager"
-  sh <(curl -L https://nixos.org/nix/install) --no-daemon
+  sh <(curl --proto '=https' --tlsv1.2 -fsSL https://nixos.org/nix/install) --no-daemon
   warn "Nix installed. Restart your shell, then re-run ./install.sh nix"
   exit 1
 fi

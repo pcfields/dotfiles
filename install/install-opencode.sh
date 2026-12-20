@@ -17,7 +17,7 @@ fi
 
 mkdir -p "$INSTALL_DIR"
 log "Installing OpenCode to $INSTALL_DIR"
-OPENCODE_INSTALL_DIR="$INSTALL_DIR" curl -fsSL https://opencode.ai/install | bash
+curl --proto '=https' --tlsv1.2 -fsSL https://opencode.ai/install | OPENCODE_INSTALL_DIR="$INSTALL_DIR" bash
 
 export PATH="$INSTALL_DIR:$PATH"
 
