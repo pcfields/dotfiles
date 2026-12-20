@@ -40,25 +40,44 @@ check_skills() {
   done
 }
 
+# check_link <link> <target> <ok-msg> <fail-msg>
+check_link() {
+  if [[ "$(readlink -f "$1")" == "$(readlink -f "$2")" ]]; then
+    pass "$3"
+  else
+    fail "$4"
+  fi
+}
+
 check_wiring_links() {
   local dir name link
 
-  [[ "$(readlink -f "$HOME/.agents")" == "$(readlink -f "$AGENTS_DIR")" ]] \
-    && pass "~/.agents -> package" || fail "~/.agents does not point at $AGENTS_DIR (run ./install.sh stow)"
+  check_link "$HOME/.agents" "$AGENTS_DIR" \
+    "~/.agents -> package" \
+    "~/.agents does not point at $AGENTS_DIR (run ./install.sh stow)"
 
   for dir in "$AGENTS_DIR"/skills/*/; do
     name="$(basename "$dir")"
-    link="$HOME/.claude/skills/$name"
-    [[ "$(readlink -f "$link")" == "$(readlink -f "$dir")" ]] \
-      && pass "claude skill $name linked" || fail "~/.claude/skills/$name not linked (run ./install.sh agent-links)"
+    check_link "$HOME/.claude/skills/$name" "$dir" \
+      "claude skill $name linked" \
+      "~/.claude/skills/$name not linked (run ./install.sh agent-links)"
   done
 
   for link in "$HOME"/.claude/skills/*; do
     [[ -L "$link" && ! -e "$link" ]] && fail "dangling skill link: $link"
   done
 
-  [[ "$(readlink -f "$HOME/.codex/AGENTS.md")" == "$(readlink -f "$AGENTS_DIR/AGENTS.md")" ]] \
-    && pass "codex AGENTS.md linked" || fail "~/.codex/AGENTS.md not linked (run ./install.sh agent-links)"
+  check_link "$HOME/.codex/AGENTS.md" "$AGENTS_DIR/AGENTS.md" \
+    "codex AGENTS.md linked" \
+    "~/.codex/AGENTS.md not linked (run ./install.sh agent-links)"
+
+  check_link "$HOME/.gemini/config/AGENTS.md" "$AGENTS_DIR/AGENTS.md" \
+    "antigravity AGENTS.md linked" \
+    "~/.gemini/config/AGENTS.md not linked (run ./install.sh agent-links)"
+
+  check_link "$HOME/.gemini/config/hooks.json" "$ROOT_DIR/antigravity/.gemini/config/hooks.json" \
+    "antigravity hooks.json linked" \
+    "~/.gemini/config/hooks.json not linked (run ./install.sh stow)"
 
   grep -q '^@~/.agents/AGENTS.md$' "$ROOT_DIR/claude/.claude/CLAUDE.md" \
     && pass "CLAUDE.md imports shared file" || fail "CLAUDE.md is missing @~/.agents/AGENTS.md"

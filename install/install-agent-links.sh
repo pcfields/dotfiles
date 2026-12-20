@@ -6,11 +6,12 @@
 #   directory link, because the app keeps managed entries beside ours
 #   (~/.claude/skills/synced).
 # - Codex: ~/.codex/AGENTS.md -> the shared AGENTS.md.
+# - Antigravity: ~/.gemini/config/AGENTS.md -> the shared AGENTS.md.
 #
-# Not needed: Codex and VS Code read ~/.agents/skills directly, and OpenCode
-# scans ~/.agents/skills and ~/.claude/skills (linking it too only produces
-# duplicate-skill warnings). OpenCode and Claude instructions are wired in
-# their own config (opencode.json `instructions`, CLAUDE.md `@` import).
+# Not needed: Codex, Antigravity and VS Code read ~/.agents/skills directly, and
+# OpenCode scans ~/.agents/skills and ~/.claude/skills (linking it too only
+# produces duplicate-skill warnings). OpenCode and Claude instructions are wired
+# in their own config (opencode.json `instructions`, CLAUDE.md `@` import).
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -25,6 +26,7 @@ SKILL_TARGETS=(
 )
 INSTRUCTION_TARGETS=(
   "$HOME/.codex/AGENTS.md"
+  "$HOME/.gemini/config/AGENTS.md"
 )
 
 [[ -d "$SHARED_SKILLS" ]] || { error "Missing $SHARED_SKILLS"; exit 1; }

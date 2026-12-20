@@ -98,6 +98,10 @@ $Links = @(
         Target = Join-Path $realUserProfile ".codex\AGENTS.md"
     },
     @{
+        Source = Join-Path $DotfilesRoot "agents\.agents\AGENTS.md"
+        Target = Join-Path $realUserProfile ".gemini\config\AGENTS.md"
+    },
+    @{
         Source = Join-Path $DotfilesRoot "claude\.claude\hooks"
         Target = Join-Path $realUserProfile ".claude\hooks"
     },
