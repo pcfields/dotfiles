@@ -10,6 +10,7 @@ return {
     local u = require("pcf.plugins.ui.snacks-utils")
     local map = require("pcf.utils").map
     local snacks = require("snacks")
+    local terminal_shell = vim.fn.has("win32") == 0 and os.getenv("SHELL") or nil
 
     snacks.setup({
       animate = { enabled = true },
@@ -23,7 +24,7 @@ return {
       notifier = { enabled = true },
       quickfile = { enabled = true },
       statuscolumn = { enabled = true },
-      terminal = { enabled = true },
+      terminal = { enabled = true, shell = terminal_shell },
       words = { enabled = true },
       -- Include dotfiles/dot-dirs (e.g. nvim/.config/) in file and grep
       -- pickers; .gitignore still applies. Each source needs its own flag.
