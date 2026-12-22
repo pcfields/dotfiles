@@ -67,12 +67,26 @@ link_instructions() {
   ln -sfn "$SHARED_INSTRUCTIONS" "$dest"
 }
 
+# Removes dangling symlinks inside <target> that pointed into $SHARED_SKILLS.
+prune_dangling_skills() {
+  local target="$1" entry link_target
+  for entry in "$target"/*; do
+    [[ -L "$entry" && ! -e "$entry" ]] || continue
+    link_target="$(readlink "$entry")"
+    if [[ "$link_target" == "$SHARED_SKILLS/"* ]]; then
+      rm "$entry"
+      log "Removed dangling skill link: $entry"
+    fi
+  done
+}
+
 for target in "${SKILL_TARGETS[@]}"; do
   log "Linking shared skills into $target"
   prepare_target "$target"
   for skill in "$SHARED_SKILLS"/*/; do
     link_skill "${skill%/}" "$target"
   done
+  prune_dangling_skills "$target"
 done
 
 for dest in "${INSTRUCTION_TARGETS[@]}"; do
