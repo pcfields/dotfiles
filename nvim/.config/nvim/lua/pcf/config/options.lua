@@ -74,6 +74,9 @@ if vim.fn.has("win32") == 1 then
   opt.shellpipe = "> %s 2>&1"
   opt.shellquote = ""
   opt.shellxquote = ""
+elseif vim.o.shell:match("fish$") then
+  -- Fish is not POSIX-compatible; plugins running shell snippets via vim.o.shell expect sh.
+  opt.shell = "/bin/sh"
 end
 
 opt.signcolumn = "yes" -- -- Always show the sign column to prevent text shifting

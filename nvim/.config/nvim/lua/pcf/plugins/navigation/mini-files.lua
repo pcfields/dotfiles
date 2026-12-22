@@ -4,9 +4,16 @@
 return {
   "echasnovski/mini.files",
   version = "*",
+  keys = {
+    {
+      "<leader>of",
+      function()
+        require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
+      end,
+      desc = "Open Mini Files",
+    },
+  },
   config = function()
-    local map = require("pcf.utils").map
-
     require("mini.files").setup({})
 
     -- Tell the language servers about renamed/moved files so they update the
@@ -18,9 +25,5 @@ return {
         require("snacks").rename.on_rename_file(event.data.from, event.data.to)
       end,
     })
-
-    map("n", "<leader>of", function()
-      require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
-    end, { desc = "Open Mini Files" })
   end,
 }

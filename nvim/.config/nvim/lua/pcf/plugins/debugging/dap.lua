@@ -3,19 +3,70 @@
 
 return { -- Debugger
   "mfussenegger/nvim-dap",
+  cmd = "DapInstallAdapters",
+  keys = {
+    {
+      "<F7>",
+      function()
+        require("dapui").toggle()
+      end,
+      desc = "[Debugger] Toggle last session result",
+    },
+    {
+      "<F5>",
+      function()
+        require("dap").continue()
+      end,
+      desc = "[Debugger] Continue",
+    },
+    {
+      "<F1>",
+      function()
+        require("dap").step_into()
+      end,
+      desc = "[Debugger] Step into",
+    },
+    {
+      "<F2>",
+      function()
+        require("dap").step_over()
+      end,
+      desc = "[Debugger] Step over",
+    },
+    {
+      "<F3>",
+      function()
+        require("dap").step_out()
+      end,
+      desc = "[Debugger] Step out",
+    },
+    {
+      "<leader>bb",
+      function()
+        require("dap").toggle_breakpoint()
+      end,
+      desc = "[Debugger] Toggle breakpoint",
+    },
+    {
+      "<leader>bc",
+      function()
+        require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
+      end,
+      desc = "[Debugger] Set breakpoint condition",
+    },
+  },
   dependencies = {
     "rcarriga/nvim-dap-ui",
     -- config = true runs mason.setup(), which initialises the package
     -- registry. Without it install_adapters below can only see packages that
     -- are already installed.
-    { "williamboman/mason.nvim", config = true },
+    { "mason-org/mason.nvim", config = true },
     "theHamsta/nvim-dap-virtual-text",
     "nvim-neotest/nvim-nio",
   },
   config = function()
     local dap = require("dap")
     local dapui = require("dapui")
-    local map = require("pcf.utils").map
 
     dapui.setup()
     require("nvim-dap-virtual-text").setup({})
@@ -53,17 +104,6 @@ return { -- Debugger
 
     require("pcf.dap.javascript").setup()
     require("pcf.dap.dotnet").setup()
-
-    -- Keymaps
-    map("n", "<F7>", dapui.toggle, { desc = "[Debugger] Toggle last session result" })
-    map("n", "<F5>", dap.continue, { desc = "[Debugger] Continue" })
-    map("n", "<F1>", dap.step_into, { desc = "[Debugger] Step into" })
-    map("n", "<F2>", dap.step_over, { desc = "[Debugger] Step over" })
-    map("n", "<F3>", dap.step_out, { desc = "[Debugger] Step out" })
-    map("n", "<leader>bb", dap.toggle_breakpoint, { desc = "[Debugger] Toggle breakpoint" })
-    map("n", "<leader>bc", function()
-      dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
-    end, { desc = "[Debugger] Set breakpoint condition" })
 
     -- Auto open/close dap-ui
     dap.listeners.before.attach.dapui_config = function()

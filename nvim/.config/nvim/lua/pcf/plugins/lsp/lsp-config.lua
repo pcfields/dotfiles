@@ -1,5 +1,6 @@
 return {
   "neovim/nvim-lspconfig",
+  event = { "BufReadPre", "BufNewFile", "LspAttach" },
   dependencies = {
     -- Catalogue of JSON/YAML schemas, so package.json, tsconfig.json,
     -- GitHub Actions workflows and docker-compose files are validated as you
