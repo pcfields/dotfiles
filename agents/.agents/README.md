@@ -10,6 +10,8 @@ dotfiles repo, so copy the parts you want and make them yours.
 |---|---|---|
 | `skills/plan-it` | Turns a request into an agreed plan: examples, design, small steps | — |
 | `skills/challenge` | Pokes holes in a plan, design or diff | — |
+| `skills/blast-radius` | Finds downstream impact beyond grep and proves the safety invariant by running code | — |
+| `skills/teach` | Explains how code works, traces why from git history, or pairs step-by-step as a tutor | — |
 | `skills/tdd` | Test-first loop (Kent Beck's Canon TDD), test-double rules | `skills/refactor/refactorings.md` |
 | `skills/debug-it` | Finds the root cause from evidence before fixing | `tdd` |
 | `skills/commit` | Plans and makes conventional commits, split by concern | `lib/`, bash |
@@ -17,6 +19,7 @@ dotfiles repo, so copy the parts you want and make them yours.
 | `skills/pr-review` | Drafts friendly, labelled review comments for a PR, light or detailed | `lib/`, bash; `code-health` when the repo is cloned |
 | `skills/refactor` | Tidies or uplifts code in small tested steps | `tdd`; `code-health` for an uplift |
 | `skills/repo-health` | Ranks hotspots by change frequency and code health | `code-health` |
+| `skills/correct` | Turns recurring agent mistakes and enforceable prose into types, lints, tests or structure | — |
 | `AGENTS.md` | Global instructions loaded into every session | — |
 | `references/typescript.md` | TypeScript type-modeling and boundary rules, read on demand from `AGENTS.md` | — |
 | `references/react.md` | React component and hook conventions, read on demand from `AGENTS.md` | — |
