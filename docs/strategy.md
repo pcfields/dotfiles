@@ -13,7 +13,7 @@ systems, mainly Pop!_OS, using four package managers with distinct roles.
 
 ```text
 install.sh
-  apt → fish → stow → fonts → ohmyposh → rustup → nix/home-manager → flatpak → mise-runtimes → opencode
+  apt → stow → agent-links → fish → fonts → ohmyposh → rustup → nix → flatpak → mise-runtimes → opencode → code-health → zsa-wally
 ```
 
 ## Package managers
@@ -44,7 +44,7 @@ Config files:
 Use Flatpak for sandboxed GUI apps that are better maintained there and do not
 need tight system integration.
 
-Examples: Firefox, OBS Studio, Inkscape.
+Examples: OBS Studio, Inkscape, GIMP, Postman, Insomnia.
 
 Config file: `packages/flatpak-packages.txt`
 
@@ -124,23 +124,33 @@ no go-to-definition and no diagnostics, with nothing in the UI explaining why.
 ├── install/
 │   ├── install-apt.sh
 │   ├── stow-dotfiles.sh
+│   ├── install-agent-links.sh
+│   ├── install-fish.sh
 │   ├── install-fonts.sh
+│   ├── install-ohmyposh.sh
+│   ├── install-rustup.sh
 │   ├── install-nix.sh
 │   ├── install-flatpak.sh
-│   ├── install-mise.sh
-│   └── install-opencode.sh
+│   ├── install-mise-runtimes.sh
+│   ├── install-opencode.sh
+│   ├── install-code-health.sh
+│   ├── install-zsa-wally.sh
+│   └── windows/
 ├── lib/
 │   └── common.sh
 ├── packages/
-│   ├── apt-packages.txt
-│   └── flatpak-packages.txt
 ├── docs/
+├── git/.config/git/
 ├── nix/.config/nix/
 ├── mise/.config/mise/
 ├── nvim/.config/nvim/
 ├── ohmyposh/.config/ohmyposh/
-├── wezterm/
-└── windows/
+├── agents/.agents/
+├── antigravity/.gemini/config/
+├── claude/.claude/
+├── opencode/.config/opencode/
+├── powershell/
+└── wezterm/
 ```
 
 ## Stow model
@@ -176,11 +186,12 @@ agents/.agents/skills/<name>/     shared skills (SKILL.md format)
 
 How each harness picks it up:
 
-| Harness  | Instructions | Skills |
-|----------|--------------|--------|
-| Claude   | `claude/.claude/CLAUDE.md` imports `@~/.agents/AGENTS.md` | per-skill links into `~/.claude/skills` (`agent-links` step; on Windows, `install/windows/link-agent-skills.ps1`) |
-| OpenCode | `instructions` in `opencode.json` loads `~/.agents/AGENTS.md`; its own `AGENTS.md` holds OpenCode-only rules | scans `~/.agents/skills` itself |
-| Codex    | `~/.codex/AGENTS.md` links to the shared file (`agent-links` step) | reads `~/.agents/skills` natively |
+| Harness     | Instructions | Skills |
+|-------------|--------------|--------|
+| Claude      | `claude/.claude/CLAUDE.md` imports `@~/.agents/AGENTS.md` | per-skill links into `~/.claude/skills` (`agent-links` step; on Windows, `install/windows/link-agent-skills.ps1`) |
+| OpenCode    | `instructions` in `opencode.json` loads `~/.agents/AGENTS.md`; its own `AGENTS.md` holds OpenCode-only rules | scans `~/.agents/skills` itself |
+| Codex       | `~/.codex/AGENTS.md` links to the shared file (`agent-links` step) | reads `~/.agents/skills` natively |
+| Antigravity | `~/.gemini/config/AGENTS.md` links to the shared file (`agent-links` step) | reads `~/.agents/skills` natively (hooks live in `antigravity/.gemini/config/hooks.json`) |
 
 ### Local-only config (work, clients)
 
@@ -216,17 +227,19 @@ deferred, see `docs/agent-config-plan.md`.
 ## Install order
 
 ```text
-1. apt         — System packages, apt repos, Docker.
-2. fish        — Install Fish shell from PPA.
-3. stow        — Symlink configs into $HOME.
-4. agent-links — Link shared agent skills/instructions into Claude and Codex.
-5. fonts       — Install user fonts.
-6. ohmyposh    — Install Oh My Posh (curl script).
-7. rustup      — Install Rustup (official installer).
-8. nix         — Install Nix and run Home Manager (requires shell restart).
-9. flatpak     — Install sandboxed GUI apps.
+1.  apt           — System packages, apt repos, Docker.
+2.  stow          — Symlink configs into $HOME.
+3.  agent-links   — Link shared agent skills/instructions into Claude, Codex, and Antigravity.
+4.  fish          — Install Fish shell from PPA.
+5.  fonts         — Install user fonts.
+6.  ohmyposh      — Install Oh My Posh (curl script).
+7.  rustup        — Install Rustup (official installer).
+8.  nix           — Install Nix and run Home Manager (requires shell restart).
+9.  flatpak       — Install sandboxed GUI apps.
 10. mise-runtimes — Install language runtimes.
-11. opencode    — Install the OpenCode binary.
+11. opencode      — Install the OpenCode binary.
+12. code-health   — Install pinned code-health binary from private release.
+13. zsa-wally     — Set up ZSA keyboard flashing (udev rules, plugdev group).
 ```
 
 This order matters because each later step depends on tools or config provided
@@ -271,5 +284,4 @@ chmod +x install.sh
 
 - The SSH key creation and clone process is documented in `docs/install.md` and
   intentionally sits outside the main install chain.
-- Windows setup should live separately under `windows/` rather than mixing with
-  Linux install scripts.
+- Windows setup lives separately under `install/windows/` and `powershell/` rather than mixing with Linux install scripts.

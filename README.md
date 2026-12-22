@@ -33,7 +33,7 @@ chmod +x install.sh
 The installer runs the setup in stages so the machine can be rebuilt in a predictable order.
 
 ```text
-apt → fish → stow → agent-links → fonts → nix → flatpak → mise → opencode
+apt → stow → agent-links → fish → fonts → ohmyposh → rustup → nix → flatpak → mise-runtimes → opencode → code-health → zsa-wally
 ```
 
 For the reasoning behind that order, see [`docs/strategy.md`](docs/strategy.md).
@@ -47,13 +47,18 @@ Neovim startup.
 
 ```bash
 ./install.sh apt
-./install.sh fish
 ./install.sh stow
+./install.sh agent-links
+./install.sh fish
 ./install.sh fonts
+./install.sh ohmyposh
+./install.sh rustup
 ./install.sh nix
 ./install.sh flatpak
-./install.sh mise
+./install.sh mise-runtimes
 ./install.sh opencode
+./install.sh code-health
+./install.sh zsa-wally
 ```
 
 ## Common tasks
@@ -74,18 +79,20 @@ Neovim startup.
 ```text
 .
 ├── docs/                      # Install guide, secrets, strategy, terminal notes
-├── install/                   # Ordered install scripts
+├── install/                   # Ordered install scripts (Linux + install/windows/)
 ├── lib/                       # Shared shell helpers
 ├── install.sh                 # Main installer entry point
-├── packages/                  # apt and Flatpak package lists
+├── packages/                  # apt, Flatpak, Scoop, and npm package lists
+├── git/.config/git/           # Git config and global ignore
 ├── nix/.config/nix/           # Nix + Home Manager config
 ├── mise/.config/mise/         # Runtime versions
 ├── nvim/.config/nvim/         # Neovim config
 ├── ohmyposh/.config/ohmyposh/ # Prompt config
 ├── agents/.agents/            # Shared agent instructions and skills (stow-managed); README.md explains copying them
+├── antigravity/.gemini/config/# Antigravity lifecycle hooks (stow-managed)
+├── claude/.claude/            # Claude Code settings and hooks (stow-managed)
 ├── opencode/.config/opencode/ # OpenCode config (stow-managed)
-├── wezterm/                   # WezTerm config
-└── windows/                   # Windows-specific setup scripts
+└── wezterm/                   # WezTerm config
 ```
 
 ## Notes

@@ -9,16 +9,19 @@
 ### Linux:
 Run individual steps:
 ```bash
-./install.sh apt       # System packages
-./install.sh fish      # Fish shell
-./install.sh stow     # Symlink configs into $HOME
+./install.sh apt           # System packages
+./install.sh stow          # Symlink configs into $HOME
+./install.sh agent-links   # Link shared agent skills/instructions
+./install.sh fish          # Fish shell
 ./install.sh fonts
-./install.sh ohmyposh # Oh My Posh prompt engine
-./install.sh rustup   # Rust toolchain
-./install.sh nix      # May require shell restart before continuing
+./install.sh ohmyposh      # Oh My Posh prompt engine
+./install.sh rustup        # Rust toolchain
+./install.sh nix           # May require shell restart before continuing
 ./install.sh flatpak
 ./install.sh mise-runtimes # Language runtimes
-./install.sh opencode # Binary only
+./install.sh opencode      # Binary only
+./install.sh code-health   # Pinned binary from private release
+./install.sh zsa-wally     # ZSA keyboard udev rules
 ```
 
 ### Windows:
@@ -81,25 +84,6 @@ mise install
 ## Notes
 
 - Secrets and API keys are NOT stored here
-- All Windows-specific config/scripts live under the `windows/` and `powershell/` subdirs; see [`docs/install-windows.md`](docs/install-windows.md) for the workflow
-- nvim/ subdirectory has its own AGENTS.md for Neovim-specific guidance
-
-## OpenCode Model Selection
-
-Switch models in OpenCode:
-```bash
-/model copilot-sonnet  # Default - good balance
-/model copilot-opus    # Complex refactoring
-/model copilot-haiku  # Quick/simple tasks
-```
-
-API keys (set in shell):
-```bash
-set -Ux COPILOT_API_KEY your-key
-set -Ux PERPLEXITY_API_KEY your-key
-```
-
-Using Perplexity for research:
-```bash
-@researcher What are the best practices for Rust async?
-```
+- All Windows-specific config/scripts live under `install/windows/` and `powershell/`; see [`docs/install-windows.md`](docs/install-windows.md) for the workflow
+- `nvim/` subdirectory has its own `AGENTS.md` for Neovim-specific guidance
+- OpenCode model selection and workflow live in [`docs/opencode-strategy.md`](docs/opencode-strategy.md)
