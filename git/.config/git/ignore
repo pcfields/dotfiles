@@ -11,3 +11,7 @@ nvim.log
 
 # Erlang/BEAM crash dumps
 erl_crash.dump
+
+# Claude Code local state
+**/.claude/.cc-writes/
+**/.claude/settings.local.json
