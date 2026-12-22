@@ -1,2 +1,3 @@
-
-if test -e /home/pcfields/.nix-profile/etc/profile.d/nix.fish; . /home/pcfields/.nix-profile/etc/profile.d/nix.fish; end # added by Nix installer
+if test -e "$HOME/.nix-profile/etc/profile.d/nix.fish"
+    source "$HOME/.nix-profile/etc/profile.d/nix.fish"
+end
