@@ -34,7 +34,7 @@ for pkg in "${STOW_PACKAGES[@]}"; do
   fi
 
   log "Stowing $pkg"
-  stow -d "$ROOT_DIR" -t "$HOME" --restow "$pkg"
+  stow -d "$ROOT_DIR" -t "$HOME" --restow --ignore='\.bak$' --ignore='\.cc-writes$' "$pkg"
 done
 
 log "Stow complete"
