@@ -10,12 +10,6 @@
   home.stateVersion = "24.05";
   programs.home-manager.enable = true;
 
-  # Postman is unfree; keep the exception limited to this package.
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [
-      "postman"
-    ];
-
   # ── Packages ────────────────────────────────────────────────────────
   home.packages = with pkgs; [
 
@@ -85,16 +79,5 @@
     delta               # better git diffs
     lazygit             # TUI for git
     gh                  # GitHub CLI
-
-    # --- API development --
-    postman
-    insomnia
   ];
-
-   # ── Environment variables ───────────────────────────────────────────
-   # These are used when no shell config sets them
-   home.sessionVariables = {
-     EDITOR = "nvim";
-     VISUAL = "nvim";
-   };
 }

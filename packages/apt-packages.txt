@@ -40,15 +40,13 @@ docker-compose-plugin
 
 # ── GUI applications ────────────────────────────────────────────────
 code
-flameshot
-gimp
 slack-desktop
 vivaldi-stable
 
 # ── ZSA Keyboard Flashing (Keymapp / Wally) ──────────────────────────
 libusb-1.0-0             # USB device communication required by both Keymapp and Wally
 libwebkit2gtk-4.1-0      # WebKit rendering engine required by Keymapp GUI
-libgtk-3-0               # GTK3 UI toolkit required by Keymapp GUI
+libgtk-3-0t64            # GTK3 UI toolkit required by Keymapp GUI (Ubuntu 24.04+)
 
 # ── Media ────────────────────────────────────────────────────────────
 ffmpeg

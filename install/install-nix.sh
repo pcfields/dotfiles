@@ -21,9 +21,14 @@ require_file "$FLAKE_DIR/flake.nix"
 require_file "$NIX_CONFIG_DIR/nix.conf"
 
 log "Running Home Manager switch"
-  nix run home-manager/master -- switch --flake "$FLAKE_DIR"
+if command -v home-manager >/dev/null 2>&1; then
+  home-manager switch --flake "$FLAKE_DIR"
+else
+  # Build the activation package directly from flake.lock so fresh installs stay pinned.
+  tmp_gen="$(mktemp -d)"
+  trap 'rm -rf "$tmp_gen"' EXIT
+  nix build "$FLAKE_DIR#homeConfigurations.${USER}.activationPackage" -o "$tmp_gen/result"
+  "$tmp_gen/result/activate"
+fi
 
-  # Fish shell is managed via apt (see install-fish.sh) to ensure it's available
-  # early in the boot process. Nix only handles Fish integration for tools like fzf.
-
-  log "Nix install complete"
+log "Nix install complete"

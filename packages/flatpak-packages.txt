@@ -5,6 +5,8 @@
 # Use Flatpak for: GUI apps that benefit from sandboxing and auto-updates,
 # or apps where the Flatpak version is better maintained than the apt version.
 
+com.getpostman.Postman
 com.obsproject.Studio
+org.gimp.GIMP
 org.inkscape.Inkscape
-org.mozilla.firefox
+rest.insomnia.Insomnia
