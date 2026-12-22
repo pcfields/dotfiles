@@ -51,6 +51,11 @@ A claim about the code gets verified: read the file and cite `file:line`.
 Check the cheap assumptions yourself instead of speculating about them. A
 concern you couldn't verify is reported as a question, not a finding.
 
+When challenging a **code diff**, prove suspected bugs by running a small
+repro script or failing test against the real code and quote the output.
+Drop speculative bug claims you didn't run (or report them only as open
+questions), and clean up any throwaway repro script afterwards.
+
 ## 5. Report
 
 Lead with the verdict: sound, sound with changes, or rethink. Then:

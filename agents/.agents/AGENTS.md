@@ -90,7 +90,9 @@ applied through it.
   its helper functions below it.
 - Comments are rare. No doc summaries on members whose name says it, and
   never narrate what the code or SQL does. One line, only for a non-obvious
-  why. Reviewers have rejected restating comments.
+  why. Reviewers have rejected restating comments. When touching a constraint
+  comment (`do not remove`, `keep in sync`), prefer encoding the constraint
+  as a type, test or lint and deleting the comment.
 - SQL: prefer a JOIN over a per-row correlated subquery in the SELECT list,
   and think about scale over large tables or hierarchies.
 - TypeScript code: read `~/.agents/references/typescript.md` first. React

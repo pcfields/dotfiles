@@ -10,7 +10,9 @@ reported, not fixed in the same commit.
 
 Before removing or rewriting something that looks pointless, find out why it
 is there: its callers, its tests, `git blame`. Never drop error handling to
-make code look cleaner.
+make code look cleaner. When you meet a constraint comment (`do not remove`,
+`keep in sync`), offer to encode the constraint as a type, test or lint and
+delete the comment rather than leaving prose behind.
 
 ## Size it first
 

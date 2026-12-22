@@ -83,7 +83,9 @@ Only as much as the examples need:
 - **Files**: what is added and what changes.
 
 Prefer the fewest new elements that satisfy the examples. No abstraction for
-a need that isn't in them.
+a need that isn't in them. When a cross-boundary shape (types, signatures or
+module ownership) isn't obvious, sketch two alternatives and pick the one
+where each piece of state has one owner and callers need to know the least.
 
 Call out anything touching auth, sessions, input validation, queries,
 payments, schemas, public APIs or infrastructure: those need the user's
