@@ -93,7 +93,8 @@ applied through it.
   why. Reviewers have rejected restating comments.
 - SQL: prefer a JOIN over a per-row correlated subquery in the SELECT list,
   and think about scale over large tables or hierarchies.
-- React or TypeScript code: read `~/.agents/references/react.md` first.
+- TypeScript code: read `~/.agents/references/typescript.md` first. React
+  components or hooks: also read `~/.agents/references/react.md`.
 
 ## Test-driven development
 
