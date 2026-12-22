@@ -1,0 +1,63 @@
+[init]
+	defaultBranch = main
+
+[core]
+	editor = nvim
+	pager = delta
+	excludesFile = ~/.config/git/ignore
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	line-numbers = true
+
+[delta "interactive"]
+	keepPlusMinusMarkers = true
+
+[pull]
+	rebase = true
+
+[push]
+	autoSetupRemote = true
+
+[fetch]
+	prune = true
+
+[merge]
+	conflictStyle = zdiff3
+
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
+
+[rebase]
+	autoSquash = true
+	updateRefs = true
+
+[rerere]
+	enabled = true
+	autoupdate = false
+
+[commit]
+	verbose = true
+
+[gpg]
+	format = ssh
+
+[help]
+	autocorrect = prompt
+
+# Machine-local identity and signing key (untracked; keeps this public repo clean).
+[include]
+	path = ~/.config/git/local
+
+# Optional per-folder overrides when a machine mixes work and personal repos.
+[includeIf "gitdir:~/work/"]
+	path = ~/.config/git/work
+
+[includeIf "gitdir:~/personal/"]
+	path = ~/.config/git/personal

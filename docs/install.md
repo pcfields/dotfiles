@@ -104,12 +104,19 @@ git clone git@github.com:pcfields/dotfiles.git
 
 ### 8. Set git identity
 
+Store your name, email, and optional SSH signing key in the untracked `~/.config/git/local` file (included automatically by `~/.config/git/config`):
+
 ```bash
-git config --global user.name "Your Name"
-git config --global user.email "your_email@example.com"
+git config --file ~/.config/git/local user.name "Your Name"
+git config --file ~/.config/git/local user.email "your_email@example.com"
 ```
 
-Git needs your identity to make commits.
+Optional SSH commit signing (after adding the `.pub` key as a Signing Key on GitHub):
+
+```bash
+git config --file ~/.config/git/local user.signingkey ~/.ssh/id_ed25519.pub
+git config --file ~/.config/git/local commit.gpgsign true
+```
 
 GitHub supports cloning repositories with SSH URLs once SSH access is configured for the account.
 

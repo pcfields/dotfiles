@@ -1,0 +1,13 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor scratch and logs
+*~
+*.swp
+*.swo
+nvim.log
+
+# Erlang/BEAM crash dumps
+erl_crash.dump

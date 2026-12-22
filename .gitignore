@@ -9,3 +9,8 @@ nvim.log
 
 # Erlang/BEAM VM crash dumps (e.g. from elixirls or elp)
 erl_crash.dump
+
+# Machine-local Git identity files (defense in depth if ~/.config/git is ever folded)
+git/.config/git/local
+git/.config/git/work
+git/.config/git/personal

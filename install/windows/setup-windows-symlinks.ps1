@@ -112,6 +112,14 @@ $Links = @(
     @{
         Source = Join-Path $DotfilesRoot "antigravity\.gemini\config\hooks"
         Target = Join-Path $realUserProfile ".gemini\config\hooks"
+    },
+    @{
+        Source = Join-Path $DotfilesRoot "git\.config\git\config"
+        Target = Join-Path $realUserProfile ".config\git\config"
+    },
+    @{
+        Source = Join-Path $DotfilesRoot "git\.config\git\ignore"
+        Target = Join-Path $realUserProfile ".config\git\ignore"
     }
 )
 

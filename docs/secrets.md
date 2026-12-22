@@ -37,11 +37,17 @@ After a fresh install, you need to:
    ssh-keygen -t ed25519 -C "your-email@example.com"
    ```
 2. Add the public key to GitHub: https://github.com/settings/keys
-3. Set your git identity (not stored in dotfiles for security):
+3. Set your git identity in the untracked `~/.config/git/local` file (included by `~/.config/git/config`):
    ```bash
-   git config --global user.name "Your Name"
-   git config --global user.email "your-email@example.com"
+   git config --file ~/.config/git/local user.name "Your Name"
+   git config --file ~/.config/git/local user.email "your-email@example.com"
    ```
+   Optional — enable SSH commit signing (`gpg.format = ssh` is already set in the shared config; upload the `.pub` key as a Signing Key on GitHub):
+   ```bash
+   git config --file ~/.config/git/local user.signingkey ~/.ssh/id_ed25519.pub
+   git config --file ~/.config/git/local commit.gpgsign true
+   ```
+   If a machine mixes work and personal repos, put per-folder overrides in `~/.config/git/work` (for `~/work/`) or `~/.config/git/personal` (for `~/personal/`).
 
 ### Proton VPN / Proton Mail
 
