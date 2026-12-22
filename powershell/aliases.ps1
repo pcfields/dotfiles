@@ -15,6 +15,9 @@ Set-Alias rmnode RemoveNodeModules
 $env:EDITOR = "nvim"
 $env:VISUAL = "nvim"
 
+# Remove built-in aliases that otherwise take priority over functions below
+Remove-Item Alias:ls, Alias:rm, Alias:cp, Alias:mv -Force -ErrorAction SilentlyContinue
+
 # File listing (eza)
 function ls  { eza --icons=auto @args }
 function la  { eza -a --icons=auto @args }
