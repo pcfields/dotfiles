@@ -134,9 +134,6 @@ private copy. So code-health keeps its state (acceptances from
 not AppData, so the Claude hooks and a normal terminal see the same folder.
 Older versions used `%LOCALAPPDATA%\code-health`; that folder can be deleted.
 
-`packages/pip-packages.txt` is kept for Python-based tools without a scoop
-manifest, and is empty at the moment.
-
 **Next, you MUST set up symlinks for your PowerShell profile and other configs:**
 ```powershell
 powershell -ExecutionPolicy Bypass -File install\windows\setup-windows-symlinks.ps1
