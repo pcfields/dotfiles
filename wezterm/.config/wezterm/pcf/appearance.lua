@@ -40,7 +40,9 @@ return {
 	font_size = platform.font_size,
 	font = wezterm.font_with_fallback({
 		{ family = "Monaspace Neon", weight = "Regular", harfbuzz_features = no_ligatures },
+		{ family = "MonaspiceNe Nerd Font", weight = "Regular", harfbuzz_features = no_ligatures },
 		{ family = "JetBrains Mono", weight = "Regular", harfbuzz_features = no_ligatures },
+		{ family = "JetBrainsMono Nerd Font", weight = "Regular", harfbuzz_features = no_ligatures },
 	}),
 	-- Window buttons live in the tab bar instead of an OS title bar
 	window_decorations = "INTEGRATED_BUTTONS|RESIZE",
